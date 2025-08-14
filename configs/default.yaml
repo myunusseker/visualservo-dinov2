@@ -1,0 +1,79 @@
+# Default configuration for Visual Servoing Policy training
+
+# Model configuration
+model:
+  dinov2_model: "facebook/dinov2-base"  # Options: dinov2-small, dinov2-base, dinov2-large
+  mlp_hidden_dims: [512, 256]  # Hidden layer dimensions for MLP head
+  dropout: 0.1  # Dropout rate for MLP layers
+  activation: "relu"  # Activation function: relu, gelu, leaky_relu, elu
+
+# Data configuration
+data:
+  # Image preprocessing
+  image_size: [224, 224]  # Input image size [H, W]
+  normalize_actions: true  # Normalize actions to zero mean, unit variance
+  
+  # Data loading
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+  
+  # Dataset paths (MUST be set before training)
+  train_data_dir: ""  # Path to training images directory
+  train_labels_file: ""  # Path to training labels CSV file
+  val_data_dir: ""  # Path to validation images directory
+  val_labels_file: ""  # Path to validation labels CSV file
+  test_data_dir: ""  # Path to test images directory (optional)
+  test_labels_file: ""  # Path to test labels CSV file (optional)
+  
+  # Data augmentation
+  augment_train: false  # Apply augmentation to training data
+  color_jitter_strength: 0.2  # Color jitter intensity
+  rotation_degrees: 5.0  # Random rotation range in degrees
+  horizontal_flip_prob: 0.3  # Probability of horizontal flip
+  gaussian_blur_prob: 0.5  # Probability of gaussian blur
+
+# Training configuration
+training:
+  num_epochs: 100
+  learning_rate: 0.0001  # Initial learning rate
+  weight_decay: 0.00001
+  grad_clip: 1.0  # Gradient clipping threshold (0 to disable)
+  
+  # Optimizer settings
+  optimizer: "adamw"  # Options: adamw, adam, sgd
+  
+  # Learning rate scheduler
+  scheduler:
+    name: "cosine"  # Options: cosine, step, plateau, none
+    min_lr: 0.000001  # Minimum learning rate for cosine annealing
+    step_size: 30  # Step size for StepLR
+    gamma: 0.1  # Multiplicative factor for StepLR
+    patience: 10  # Patience for ReduceLROnPlateau
+    factor: 0.5  # Factor for ReduceLROnPlateau
+  
+  # Loss function
+  loss_function: "mse"  # Options: mse, l1, huber
+  huber_delta: 1.0  # Delta parameter for Huber loss
+
+# Logging and checkpointing
+logging:
+  log_dir: "logs"
+  checkpoint_dir: "checkpoints"
+  save_freq: 10  # Save checkpoint every N epochs
+  log_freq: 10  # Log metrics every N batches
+  
+  # Weights & Biases integration
+  use_wandb: false
+  project_name: "visual-servoing"
+  experiment_name: null  # Auto-generated if null
+  wandb_tags: []
+
+# General settings
+device: "auto"  # Options: auto, cpu, cuda, cuda:0, etc.
+seed: 42  # Random seed for reproducibility
+
+# Evaluation settings
+eval_batch_size: 64
+save_predictions: true
+visualize_results: true

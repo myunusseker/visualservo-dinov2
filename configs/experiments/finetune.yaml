@@ -1,0 +1,19 @@
+# Experiment with fine-tuning DINOv2 backbone
+
+model:
+  dinov2_model: "facebook/dinov2-base"
+  mlp_hidden_dims: [512, 256]
+  dropout: 0.1
+
+training:
+  num_epochs: 50  # Fewer epochs for fine-tuning
+  learning_rate: 1e-5  # Much lower learning rate for backbone
+  weight_decay: 1e-6
+  
+  # Two-stage training could be implemented:
+  # Stage 1: Train only MLP head (default)
+  # Stage 2: Fine-tune entire model (manual implementation needed)
+
+logging:
+  experiment_name: "finetune_backbone"
+  wandb_tags: ["fine_tuning", "backbone_training"]

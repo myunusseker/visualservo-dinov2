@@ -1,0 +1,9 @@
+{
+  "total_samples": 100,
+  "train_samples": 70,
+  "val_samples": 20,
+  "test_samples": 10,
+  "train_ratio": 0.7,
+  "val_ratio": 0.2,
+  "test_ratio": 0.1
+}
